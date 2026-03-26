@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* Page background #F3F5F7 */
+    --background: 0.962 0.006 237;
+    /* Cards #FFFFFF */
+    --card: 1 0 0;
+    --card-foreground: 0.16 0.02 265;
+    /* Popovers */
+    --popover: 1 0 0;
+    --popover-foreground: 0.16 0.02 265;
+    /* Primary = accent teal #16C7A6 */
+    --primary: 0.73 0.12 180;
+    --primary-foreground: 1 0 0;
+    /* Secondary */
+    --secondary: 0.945 0.008 237;
+    --secondary-foreground: 0.16 0.02 265;
+    /* Muted #6B7280 */
+    --muted: 0.945 0.008 237;
+    --muted-foreground: 0.52 0.015 255;
+    /* Accent */
+    --accent: 0.92 0.015 180;
+    --accent-foreground: 0.2 0.05 240;
+    /* Destructive #EF4444 */
+    --destructive: 0.63 0.22 29;
+    --destructive-foreground: 1 0 0;
+    /* Border #E5E7EB */
+    --border: 0.917 0.005 250;
+    --input: 0.917 0.005 250;
+    --ring: 0.73 0.12 180;
+    /* Text #111827 */
+    --foreground: 0.16 0.02 265;
+
+    /* Sidebar dark navy */
+    --sidebar: 0.2 0.06 240;
+    --sidebar-foreground: 0.95 0.01 200;
+    --sidebar-primary: 0.73 0.12 180;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.27 0.07 235;
+    --sidebar-accent-foreground: 0.95 0.01 200;
+    --sidebar-border: 0.3 0.06 240;
+    --sidebar-ring: 0.73 0.12 180;
+
+    /* Custom tokens */
+    --teal: 0.73 0.12 180;
+    --navy: 0.2 0.06 240;
+    --navy-deep: 0.22 0.07 235;
+    --green-ribbon: 0.67 0.13 155;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+/* Sidebar gradient */
+.sidebar-gradient {
+  background: linear-gradient(
+    180deg,
+    oklch(0.2 0.06 240) 0%,
+    oklch(0.22 0.07 235) 100%
+  );
+}
+
+/* Security ribbon */
+.ribbon-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  overflow: hidden;
+  width: 120px;
+  height: 120px;
+  border-radius: 0 var(--radius) 0 0;
+  pointer-events: none;
+}
+
+.ribbon {
+  position: absolute;
+  top: 24px;
+  right: -32px;
+  width: 140px;
+  padding: 4px 0;
+  background-color: oklch(0.67 0.13 155);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  transform: rotate(45deg);
+  text-transform: uppercase;
+}
